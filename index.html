@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Audio Secreto</title>
+<style>
+  body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background: #fceabb; color: #333; }
+  h2 { margin-bottom: 20px; }
+  #audioContainer { margin-top: 30px; display: none; }
+  input { padding: 10px; font-size: 18px; border-radius: 5px; text-align: center; }
+  button { padding: 10px 20px; font-size: 18px; border-radius: 5px; cursor: pointer; background-color: #f8b500; color: white; border: none; }
+  button:hover { background-color: #e69500; }
+</style>
+</head>
+<body>
+<h2>Introduce tu código de la pulsera:</h2>
+<input type="password" id="password" placeholder="Código">
+<button onclick="checkPassword()">Enviar</button>
+
+<div id="audioContainer">
+  <audio controls>
+    <source src="audio.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+</div>
+
+<script>
+function checkPassword() {
+  const input = document.getElementById('password').value;
+  const audioDiv = document.getElementById('audioContainer');
+  if(input === "141121") {
+    audioDiv.style.display = "block";
+  } else {
+    alert("Código incorrecto");
+  }
+}
+</script>
+</body>
+</html>
